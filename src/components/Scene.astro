@@ -1,0 +1,96 @@
+---
+// مكوّن المشهد: الرسم الكامل (السطح والتربة والكهف والشخصيات) مكتوب بـ SVG.
+// لتعديل أي عنصر ابحث عنه هنا (مثلاً المنزل داخل <g id="cabin">).
+---
+<svg id="world" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-label="Illustrated descent from a mountain cabin to a hidden underground world">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0" stop-color="#5a3dd4"/><stop id="s2" offset="1" stop-color="#ff9a6b"/></linearGradient>
+<radialGradient id="gW"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset=".4" stop-color="#ffc566" stop-opacity=".35"/><stop offset="1" stop-color="#ffc566" stop-opacity="0"/></radialGradient>
+<radialGradient id="gT"><stop offset="0" stop-color="#9fffef" stop-opacity=".9"/><stop offset=".4" stop-color="#3fd1c4" stop-opacity=".3"/><stop offset="1" stop-color="#3fd1c4" stop-opacity="0"/></radialGradient>
+<radialGradient id="gP"><stop offset="0" stop-color="#ff9ad0" stop-opacity=".8"/><stop offset="1" stop-color="#ff6fa8" stop-opacity="0"/></radialGradient>
+<linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d27ab8"/><stop offset="1" stop-color="#8a58b8"/></linearGradient>
+<linearGradient id="m2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a78"/><stop offset=".6" stop-color="#c8587e"/><stop offset="1" stop-color="#6a3a8a"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c98458"/><stop offset="1" stop-color="#6a3a28"/></linearGradient>
+<linearGradient id="roof" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a3a62"/><stop offset="1" stop-color="#2a1538"/></linearGradient>
+<linearGradient id="so1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4560"/><stop offset="1" stop-color="#5a3556"/></linearGradient>
+<linearGradient id="so2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#52305a"/><stop offset="1" stop-color="#3a2860"/></linearGradient>
+<linearGradient id="so3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34245a"/><stop offset="1" stop-color="#1e1650"/></linearGradient>
+<linearGradient id="cave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1456"/><stop offset=".5" stop-color="#0e0a38"/><stop offset="1" stop-color="#080a28"/></linearGradient>
+<linearGradient id="gCr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ffff0"/><stop offset="1" stop-color="#2a8fd0"/></linearGradient>
+<linearGradient id="gCap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fc0"/><stop offset="1" stop-color="#a02a8a"/></linearGradient>
+<radialGradient id="gSp"><stop offset="0" stop-color="#e8fffb"/><stop offset="1" stop-color="#5fe8d8"/></radialGradient>
+<linearGradient id="gWf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff8ff" stop-opacity=".9"/><stop offset="1" stop-color="#3fb8e0" stop-opacity=".7"/></linearGradient>
+<filter id="b6"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<g id="cl"><path d="M0 40q4-30 34-26q12-28 50-10q30-10 42 22q28 2 26 18H10q-10 0-10-4z" fill="#ffd9d0" opacity=".85"/></g>
+<g id="crys"><polygon points="0,0 -18,-70 0,-120 20,-65" fill="url(#gCr)"/><polygon points="0,0 20,-65 0,-120" fill="#fff" opacity=".28"/><polygon points="22,0 40,-48 56,0" fill="url(#gCr)" opacity=".9"/><polygon points="-20,0 -44,-40 -60,0" fill="url(#gCr)" opacity=".85"/></g>
+<g id="shr"><rect x="-10" y="0" width="20" height="100" rx="8" fill="#f3d6c2"/><path d="M-72 6Q0-86 72 6Q0 28-72 6Z" fill="url(#gCap)"/><circle cx="-28" cy="-20" r="8" fill="#fff" opacity=".7"/><circle cx="22" cy="-32" r="6" fill="#fff" opacity=".7"/><rect x="-7" y="44" width="14" height="18" rx="5" fill="#ffd98a"/><circle cx="0" cy="52" r="26" fill="url(#gW)"/></g>
+<g id="sp"><circle r="54" fill="url(#gT)"/><circle r="26" fill="url(#gSp)"/><circle cx="-8" cy="-3" r="4" fill="#102"/><circle cx="9" cy="-3" r="4" fill="#102"/><path d="M-6 8q6 6 12 0" stroke="#102" stroke-width="2" fill="none"/></g>
+<g id="lan"><line y1="-80" y2="0" stroke="#8a6a50" stroke-width="2"/><circle cy="14" r="46" fill="url(#gW)"/><rect x="-9" y="2" width="18" height="24" rx="5" fill="#ffd98a"/><rect x="-11" y="-2" width="22" height="5" fill="#4a2a38"/></g>
+</defs>
+
+<!-- ===== السطح ===== -->
+<g data-k=".75" data-cx="880" data-cy="450"><rect x="-500" y="-400" width="2600" height="1500" fill="url(#sky)"/></g>
+<g id="sun" data-k=".62" data-cx="880" data-cy="450"><circle cx="470" cy="600" r="300" fill="url(#gW)"/><circle cx="470" cy="600" r="64" fill="#fff4d0"/></g>
+<g data-k=".55" data-cx="880" data-cy="450"><use href="#cl" x="100" y="150" transform="scale(1.3)"/><use href="#cl" x="900" y="120"/><use href="#cl" x="1200" y="260" transform="scale(1.2)"/><path d="M1060 330q8-8 16 0q8-8 16 0" fill="none" stroke="#3a1a50" stroke-width="3"/></g>
+<g data-k=".4" data-cx="880" data-cy="450"><polygon points="-300,800 100,560 260,660 480,470 700,640 900,540 1200,700 1500,520 1900,700 1900,960 -300,960" fill="url(#m1)"/></g>
+<g data-k=".22" data-cx="880" data-cy="450"><polygon points="-300,860 150,640 330,760 560,600 820,780 1050,650 1300,780 1650,640 1900,800 1900,980 -300,980" fill="url(#m2)"/><polygon points="560,600 820,780 700,780" fill="#fff" opacity=".12"/><polygon points="150,640 330,760 200,780" fill="#fff" opacity=".12"/></g>
+
+<!-- ===== كهف ===== -->
+<rect x="-500" y="1500" width="2600" height="2200" fill="url(#cave)"/>
+<g data-k=".3" data-cx="800" data-cy="2600"><polygon points="-200,3300 60,2750 260,3300" fill="#1c1458"/><polygon points="1300,3300 1560,2700 1800,3300" fill="#1c1458"/><polygon points="0,1700 200,2100 400,1700" fill="#1a1250" opacity=".7"/><polygon points="1200,1700 1420,2150 1640,1700" fill="#1a1250" opacity=".7"/>
+<g class="bob2"><ellipse cx="1250" cy="2200" rx="130" ry="80" fill="url(#gP)"/><ellipse cx="1250" cy="2200" rx="70" ry="44" fill="#ffb0dc" opacity=".5"/><path d="M1190 2240q-10 70 0 120M1250 2250q0 80 10 130M1310 2240q10 70-4 110" stroke="#ff9ad0" stroke-width="4" fill="none" opacity=".6"/></g></g>
+<g data-k=".12" data-cx="800" data-cy="2600">
+<rect x="770" y="1560" width="100" height="1440" fill="url(#gWf)"/><g clip-path="inset(0)"><rect class="wf" x="790" y="1500" width="6" height="120" fill="#fff" opacity=".5"/><rect class="wf" x="830" y="1700" width="5" height="140" fill="#fff" opacity=".4" style="animation-delay:-.6s"/></g>
+<ellipse cx="820" cy="3000" rx="260" ry="50" fill="url(#gT)"/><ellipse cx="800" cy="3070" rx="560" ry="80" fill="#1d6a98" opacity=".85"/>
+<path d="M340 2640Q520 2600 560 2740" stroke="#c89060" stroke-width="5" fill="none" stroke-dasharray="10 6"/>
+<use href="#shr" transform="translate(260 2560) scale(1.7)"/><use href="#shr" transform="translate(540 2720) scale(1.2)"/><use href="#shr" transform="translate(110 2800) scale(1)"/>
+<use href="#crys" transform="translate(1020 3040) scale(.9)"/><use href="#crys" transform="translate(1160 3010) scale(1.7)"/><use href="#crys" transform="translate(1340 3060) scale(1.3)" style="filter:hue-rotate(140deg)"/><use href="#crys" transform="translate(1490 3000) scale(1.1)"/>
+<ellipse cx="1180" cy="2900" rx="240" ry="200" fill="url(#gT)" opacity=".6"/>
+<use href="#lan" x="640" y="1760"/><use href="#lan" x="1060" y="1900"/><use href="#lan" x="420" y="2020"/><use href="#lan" x="1380" y="1780"/>
+</g>
+
+<!-- ===== التربة ===== -->
+<path d="M-300 785L1900 785L1900 1560L1800 1600L1740 1540L1660 1610L1570 1545L1480 1620L1400 1550L1290 1600L1200 1562L1160 1562L1100 1562L1070 1610L980 1550L900 1625L820 1548L720 1605L640 1545L560 1615L470 1550L380 1610L290 1545L200 1620L110 1550L20 1600L-60 1548L-300 1580Z" fill="url(#so3)"/>
+<path d="M-300 785L1900 785L1900 1250Q1500 1290 1200 1255T600 1280T-300 1260Z" fill="url(#so2)"/>
+<path d="M-300 785L1900 785L1900 980Q1500 1010 1200 975T600 1000T-300 975Z" fill="url(#so1)"/>
+<path d="M-300 785Q300 765 700 783T1300 772T1900 785" stroke="#ffb27a" stroke-width="5" fill="none" opacity=".8"/>
+<g fill="none" stroke="#a87258" stroke-linecap="round"><path d="M1040 785q-20 90 20 160t-10 150" stroke-width="6"/><path d="M1210 785q30 80-10 150t20 120" stroke-width="5"/><path d="M1060 1260q-60 40-50 110" stroke-width="4"/><path d="M1190 1270q60 30 70 100" stroke-width="4"/></g>
+<ellipse cx="900" cy="905" rx="30" ry="18" fill="#8a6a86"/><ellipse cx="1330" cy="1110" rx="40" ry="22" fill="#6a5a8a"/>
+<path d="M1230 880q10-14 20 0t20 0t20 0" stroke="#ff9cc4" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M1260 1130h70" stroke="#efe0d0" stroke-width="9" stroke-linecap="round"/><circle cx="1254" cy="1124" r="9" fill="#efe0d0"/><circle cx="1336" cy="1136" r="9" fill="#efe0d0"/>
+<circle cx="960" cy="1050" r="30" fill="url(#gW)"/><circle cx="1300" cy="1000" r="26" fill="url(#gT)"/><circle cx="1220" cy="1215" r="30" fill="url(#gP)"/>
+<!-- الممر السري -->
+<rect x="1100" y="1250" width="60" height="312" fill="#120a22"/>
+<ellipse cx="1130" cy="1600" rx="140" ry="190" fill="url(#gW)"/>
+<g stroke="#d9a070" stroke-width="3"><line x1="1112" y1="1262" x2="1112" y2="1560"/><line x1="1148" y1="1262" x2="1148" y2="1560"/></g>
+<g stroke="#d9a070" stroke-width="4"><line x1="1112" y1="1290" x2="1148" y2="1290"/><line x1="1112" y1="1330" x2="1148" y2="1330"/><line x1="1112" y1="1370" x2="1148" y2="1370"/><line x1="1112" y1="1410" x2="1148" y2="1410"/><line x1="1112" y1="1450" x2="1148" y2="1450"/><line x1="1112" y1="1490" x2="1148" y2="1490"/><line x1="1112" y1="1530" x2="1148" y2="1530"/></g>
+<ellipse cx="1130" cy="1252" rx="52" ry="14" fill="url(#wood)"/><ellipse cx="1130" cy="1252" rx="52" ry="14" fill="none" stroke="#3a2036" stroke-width="3"/><circle cx="1130" cy="1252" r="5" fill="#ffd98a"/>
+
+<!-- ===== المنزل ===== -->
+<g id="cabin">
+<ellipse cx="1140" cy="770" rx="170" ry="26" fill="#2a1038" opacity=".5"/>
+<g stroke="#3a2036" stroke-width="7"><line x1="1030" y1="722" x2="1030" y2="785"/><line x1="1140" y1="722" x2="1140" y2="788"/><line x1="1250" y1="722" x2="1250" y2="785"/></g>
+<rect x="1010" y="716" width="270" height="12" fill="#3a2036"/>
+<rect x="1035" y="612" width="215" height="106" fill="url(#wood)"/>
+<g stroke="#4a2a20" stroke-width="2" opacity=".5"><line x1="1035" y1="640" x2="1250" y2="640"/><line x1="1035" y1="670" x2="1250" y2="670"/><line x1="1035" y1="700" x2="1250" y2="700"/></g>
+<polygon points="1000,618 1056,556 1296,584 1270,628" fill="url(#roof)"/><polygon points="1056,556 1296,584 1292,592 1058,566" fill="#ff9a78" opacity=".7"/>
+<rect x="1222" y="540" width="16" height="40" fill="#2a1538"/>
+<circle id="winG" cx="1176" cy="668" r="84" fill="url(#gW)"/><rect id="win" x="1138" y="634" width="84" height="68" fill="#ffd98a"/><g stroke="#6a3a28" stroke-width="3"><line x1="1180" y1="634" x2="1180" y2="702"/><line x1="1138" y1="668" x2="1222" y2="668"/></g>
+<rect x="1064" y="650" width="40" height="68" fill="#3a2036"/>
+<circle cx="1056" cy="640" r="26" fill="url(#gW)"/>
+<g><circle cx="1000" cy="690" r="7" fill="#f3c9a6"/><rect x="994" y="697" width="13" height="19" rx="4" fill="#2a1538"/><rect x="1004" y="690" width="12" height="4" fill="#222"/></g>
+<path d="M880 785q-10-70-50-100q60 20 60 100zM930 785q0-60 30-95q10 55-10 95zM1330 785q10-70 55-100q-5 60-30 100z" fill="#2a0f3a"/>
+</g>
+
+<!-- ===== شخصيات ===== -->
+<g data-k="0" data-cx="800" data-cy="2600">
+<path d="M700 2880L1100 2860L1190 2960L640 2970Z" fill="#2a1d5a"/><path d="M700 2880L1100 2860" stroke="#7fe8ff" stroke-width="4" opacity=".6"/>
+<g transform="translate(900 2862) scale(1.3)"><circle cx="40" cy="-30" r="44" fill="url(#gW)"/><rect x="-14" y="-62" width="28" height="44" rx="10" fill="#3b4b9a"/><rect x="-22" y="-56" width="12" height="34" rx="5" fill="#a02a5a"/><circle cy="-80" r="22" fill="#f3c9a6"/><path d="M-23-84q23-30 46 0z" fill="#ff6fa8"/><circle cx="-7" cy="-80" r="3" fill="#222"/><circle cx="8" cy="-80" r="3" fill="#222"/><path d="M-6-72q6 5 12 0" stroke="#a04a4a" stroke-width="2" fill="none"/><rect x="-12" y="-20" width="10" height="20" fill="#2a2a5a"/><rect x="2" y="-20" width="10" height="20" fill="#2a2a5a"/><rect x="14" y="-50" width="22" height="7" rx="3" fill="#3b4b9a"/><rect x="32" y="-40" width="14" height="20" rx="4" fill="#ffd98a"/></g>
+<g transform="translate(1030 2866) scale(1.2)"><ellipse cy="-24" rx="32" ry="26" fill="#6a5a8a"/><ellipse cx="22" cy="-20" rx="14" ry="11" fill="#7a6a9a"/><circle cx="34" cy="-22" r="5" fill="#ff9cc4"/><circle cx="14" cy="-34" r="8" fill="#9fd8e8" stroke="#2a2a5a" stroke-width="3"/><circle cx="14" cy="-34" r="3" fill="#102"/><path d="M-30-14l-14 8M-30-8l-14 0" stroke="#4a3a6a" stroke-width="4" stroke-linecap="round"/></g>
+<g class="bob"><use href="#sp" x="640" y="2300"/></g><g class="bob2"><use href="#sp" x="1040" y="2420" transform="translate(1040 2420) scale(.8) translate(-1040 -2420)"/></g><g class="bob"><use href="#sp" x="860" y="2640" transform="translate(860 2640) scale(.6) translate(-860 -2640)"/></g>
+</g>
+<g class="ff" fill="url(#gW)"><circle cx="300" cy="2000" r="12"/><circle cx="1400" cy="2300" r="14"/><circle cx="700" cy="2500" r="10"/><circle cx="1100" cy="2700" r="12"/><circle cx="500" cy="2900" r="14"/><circle cx="1300" cy="1900" r="10"/><circle cx="880" cy="2200" r="12"/><circle cx="200" cy="2400" r="10"/><circle cx="1500" cy="2700" r="12"/><circle cx="950" cy="1800" r="10"/></g>
+</svg>
+<svg class="grain" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" filter="url(#gr)"/></svg>
+<div class="vig"></div>

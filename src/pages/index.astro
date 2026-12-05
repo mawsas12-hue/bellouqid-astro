@@ -1,0 +1,18 @@
+---
+// الصفحة الرئيسية: تجمع القالب والمشهد والفصول.
+// الحاوية .track عالية (800vh) والتمرير داخلها هو الذي يحرّك الكاميرا.
+import Layout from '../layouts/Layout.astro';
+import Scene from '../components/Scene.astro';
+import Chapters from '../components/Chapters.astro';
+---
+<Layout title="BELLOUQID — The Descent">
+  <div class="track" id="track">
+    <div class="stage">
+      <Scene />
+      <Chapters />
+    </div>
+  </div>
+  <script>
+    import '../scripts/descent.js';
+  </script>
+</Layout>

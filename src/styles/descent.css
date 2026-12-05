@@ -1,0 +1,37 @@
+/* الأنماط العامة للموقع: الألوان والخطوط وواجهة النص فوق المشهد.
+   يتم استيراده مرة واحدة من Layout.astro فيُطبَّق على كل الصفحات. */
+:root{--paper:#fff4e0;--gold:#ffc566;--pink:#ff6fa8;--teal:#5ff2e0;--serif:"Playfair Display",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#140a2e}
+body{background:#140a2e;color:var(--paper);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+.track{height:800vh;position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+svg#world{position:absolute;inset:0;width:100%;height:100%;display:block}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.1;z-index:2}
+.vig{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(10,4,30,.55))}
+
+/* واجهة */
+.bar{position:absolute;z-index:5;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,4vw,60px);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.bar b{letter-spacing:.3em;font-size:12px}
+.depth{position:absolute;z-index:5;right:clamp(18px,4vw,60px);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:14px;font-size:10px;letter-spacing:.2em}
+.rail{width:2px;height:160px;background:rgba(255,244,224,.25);position:relative}
+.rail i{position:absolute;left:-3px;top:0;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.ch{position:absolute;z-index:4;max-width:min(460px,86vw);opacity:0;pointer-events:none;text-shadow:0 4px 30px rgba(15,4,40,.6)}
+.ch.l{left:clamp(20px,6vw,100px)}.ch.r{right:clamp(60px,9vw,160px);text-align:right}
+.ch small{display:block;margin-bottom:14px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.ch h2{font-family:var(--serif);font-weight:700;font-size:clamp(40px,7.4vw,112px);line-height:.95;letter-spacing:-.02em}
+.ch p{margin-top:18px;font-size:clamp(13px,1.2vw,16px);line-height:1.7;color:rgba(255,244,224,.82)}
+.ch a{pointer-events:auto;display:inline-block;margin-top:24px;border:1px solid rgba(255,244,224,.5);padding:13px 32px;text-decoration:none;color:inherit;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.06)}
+.ch a:hover{background:var(--paper);color:#1a1040}
+.hint{position:absolute;z-index:5;bottom:26px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.26em;text-transform:uppercase;text-align:center;transition:opacity .4s}
+.hint::after{content:"";display:block;width:1px;height:32px;margin:10px auto 0;background:#fff;animation:ln 1.7s ease-in-out infinite;transform-origin:top}
+@keyframes ln{0%,100%{transform:scaleY(.35);opacity:.4}50%{transform:scaleY(1);opacity:1}}
+.ff circle{animation:fl 6s ease-in-out infinite alternate}
+.ff circle:nth-child(2n){animation-duration:8s;animation-delay:-2s}.ff circle:nth-child(3n){animation-duration:10s;animation-delay:-5s}
+@keyframes fl{from{transform:translate(-14px,10px);opacity:.4}to{transform:translate(16px,-20px);opacity:1}}
+.bob{animation:bob 4s ease-in-out infinite alternate}.bob2{animation:bob 5.5s ease-in-out infinite alternate-reverse}
+@keyframes bob{from{transform:translateY(-8px)}to{transform:translateY(10px)}}
+.wf{animation:wf 1.6s linear infinite}
+@keyframes wf{to{transform:translateY(60px)}}
+@media (max-width:700px){.ch.r{right:20px}.rail{height:110px}}
+@media (prefers-reduced-motion:reduce){.ff circle,.bob,.bob2,.wf,.hint::after{animation:none}}
